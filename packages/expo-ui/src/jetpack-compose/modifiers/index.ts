@@ -152,6 +152,53 @@ export const blur = (radius: number) => createModifier('blur', { radius });
 export const rotate = (degrees: number) => createModifier('rotate', { degrees });
 
 /**
+ * Applies a graphics layer transformation with animation support.
+ * @param params - Transform and visual effect parameters.
+ * @see [Compose graphicsLayer documentation](https://developer.android.com/develop/ui/compose/graphics/draw/modifiers).
+ */
+export const graphicsLayer = (params: {
+  /** Rotation around the X axis in degrees. */
+  rotationX?: number;
+  /** Rotation around the Y axis in degrees. */
+  rotationY?: number;
+  /** Rotation around the Z axis in degrees. */
+  rotationZ?: number;
+  /** Horizontal scale factor (1.0 = no change). */
+  scaleX?: number;
+  /** Vertical scale factor (1.0 = no change). */
+  scaleY?: number;
+  /** Opacity (0.0 = transparent, 1.0 = opaque). */
+  alpha?: number;
+  /** Horizontal translation in dp. */
+  translationX?: number;
+  /** Vertical translation in dp. */
+  translationY?: number;
+  /** Distance from the camera in dp. Affects 3D rotation perspective. */
+  cameraDistance?: number;
+  /** Shadow elevation in dp. */
+  shadowElevation?: number;
+  /** Horizontal pivot point for transforms (0.0 = left, 0.5 = center, 1.0 = right). */
+  transformOriginX?: number;
+  /** Vertical pivot point for transforms (0.0 = top, 0.5 = center, 1.0 = bottom). */
+  transformOriginY?: number;
+  /** Whether to clip content to the shape. */
+  clip?: boolean;
+  /** Shape for clipping and shadow. Uses the same shapes as the `clip` modifier. */
+  shape?: BuiltinShape;
+  /** Color of the ambient shadow. */
+  ambientShadowColor?: ColorValue;
+  /** Color of the spot shadow. */
+  spotShadowColor?: ColorValue;
+  /** Compositing strategy: 'auto', 'offscreen', or 'modulate'. */
+  compositingStrategy?: 'auto' | 'offscreen' | 'modulate';
+
+  /** Spring animation stiffness. */
+  stiffness?: number;
+  /** Spring animation damping ratio. */
+  dampingRatio?: number;
+}) => createModifier('graphicsLayer', params);
+
+/**
  * Sets the z-index for layering.
  * @param index - Z-index value.
  */
@@ -198,9 +245,13 @@ export const matchParentSize = () => createModifier('matchParentSize');
 /**
  * Makes the view clickable.
  * @param handler - Function to call when clicked.
+ * @param options - Optional configuration.
+ * @param options.indication - Whether to show a ripple indication. Defaults to true.
  */
-export const clickable = (handler: () => void) =>
-  createModifierWithEventListener('clickable', handler);
+export const clickable = (handler: () => void, options?: { indication?: boolean }) =>
+  createModifierWithEventListener('clickable', handler, {
+    indication: options?.indication ?? true,
+  });
 
 /**
  * Makes the view selectable, like a radio button row.
